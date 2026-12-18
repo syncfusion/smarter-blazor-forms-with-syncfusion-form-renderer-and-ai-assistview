@@ -1,0 +1,328 @@
+.ai-form-page {
+    max-width: 1540px;
+    margin: 0 auto;
+    color: #17233b;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', arial, 'Noto Sans', 'Liberation Sans', sans-serif, 'apple color emoji', 'Segoe UI emoji', 'Segoe UI Symbol', 'Noto color emoji', sans-serif;
+}
+.page-heading,
+.card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.page-heading {
+    margin-bottom: 1.5rem;
+}
+
+.page-heading h1,
+.card-heading h2 {
+    margin: 0;
+    color: #17233b;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+.page-heading h1 {
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+}
+
+.page-intro,
+.assistant-description {
+    margin: 0.45rem 0 0;
+    color: #68758b;
+    line-height: 1.55;
+}
+
+.eyebrow {
+    margin: 0 0 0.35rem;
+    color: #5571a5;
+    font-size: 0.68rem;
+    font-weight: 750;
+    letter-spacing: 0.14em;
+}
+
+.configuration-note {
+    margin-bottom: 1rem;
+    border: 1px solid #f1d59a;
+    border-radius: 0.8rem;
+    background: #fff9e9;
+    color: #664b14;
+    line-height: 1.5;
+    padding: 0.85rem 1rem;
+}
+
+.configuration-note code {
+    font-weight: 700;
+}
+
+.assistant-launcher {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 1100;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    border: 0;
+    border-radius: 999px;
+    background: #07975d;
+    box-shadow: 0 8px 24px rgb(19 70 48 / 25%);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 0.55rem 1.15rem 0.55rem 0.6rem;
+    transition: background-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+.assistant-launcher:hover {
+    background: #087f50;
+    box-shadow: 0 10px 28px rgb(19 70 48 / 32%);
+    transform: translateY(-2px);
+}
+
+.assistant-launcher:focus-visible {
+    outline: 3px solid #86b7fe;
+    outline-offset: 3px;
+}
+
+.assistant-launcher-icon {
+    display: inline-grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 2.45rem;
+    height: 2.45rem;
+    border-radius: 0.75rem;
+    background: #ff6b27;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.assistant-dialog-host {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    left: 0;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.assistant-dialog-host ::deep .form-assistant-dialog {
+    max-width: calc(100vw - 2rem);
+    max-height: calc(100vh - 2rem);
+    box-sizing: border-box;
+    pointer-events: auto;
+}
+
+.assistant-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(340px, 1fr);
+    align-items: start;
+    gap: 1.2rem;
+}
+
+.form-card {
+    min-width: 0;
+    border: 1px solid #e6ebf3;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 8px 26px rgb(34 54 88 / 6%);
+    padding: 1.25rem;
+}
+
+.card-heading {
+    margin-bottom: 1.1rem;
+}
+
+.assistant-heading {
+    margin-bottom: 0.35rem;
+}
+
+.card-heading h2 {
+    font-size: 1.2rem;
+}
+
+.form-host {
+    width: 100%;
+}
+
+.form-host ::deep .form-title {
+    margin: 0 0 1.25rem;
+    color: #17233b;
+}
+
+.form-host ::deep .form-title h1 {
+    margin: 0 0 0.35rem;
+    font-size: 1.55rem;
+    font-weight: 700;
+}
+
+.form-host ::deep .form-title p {
+    margin: 0;
+    color: #68758b;
+}
+
+.assistant-dialog-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.assistant-dialog-icon {
+    display: inline-grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.75rem;
+    background: #ff6b27;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.assistant-dialog-title {
+    min-width: 0;
+}
+
+.assistant-dialog-title .eyebrow {
+    margin-bottom: 0.15rem;
+    font-size: 0.62rem;
+}
+
+.assistant-dialog-title h2 {
+    margin: 0;
+    color: #17233b;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.assistant-dialog-host ::deep .form-assistant-dialog .e-dlg-header-content {
+    border-bottom: 1px solid #e6ebf3;
+    padding: 0.9rem 1rem;
+}
+
+.assistant-dialog-host ::deep .form-assistant-dialog .e-dlg-content {
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+    padding: 1rem;
+}
+
+.assistant-dialog-content {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.assistant-description {
+    flex: 0 0 auto;
+    margin: 0;
+    border-radius: 0.75rem;
+    background: #f5f7fb;
+    color: #53627a;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    padding: 0.75rem 0.85rem;
+}
+
+.assistant-chat-host {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.assistant-chat-host ::deep .e-assist-action-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.assistant-chat-host ::deep .e-assist-action-bar .validate-application-action {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: 0 0 2rem;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0;
+    white-space: nowrap;
+}
+
+.submission-status {
+    margin: 0.75rem 0 0;
+    color: #68758b;
+    font-size: 0.8rem;
+}
+
+.submission-status {
+    border-radius: 0.5rem;
+    background: #eff8f3;
+    color: #256348;
+    padding: 0.7rem 0.85rem;
+}
+
+.submission-details {
+    margin-top: 0.8rem;
+    color: #34425c;
+}
+
+.submission-details summary {
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 650;
+}
+
+.submission-details pre {
+    overflow: auto;
+    border-radius: 0.55rem;
+    background: #f5f7fb;
+    padding: 0.8rem;
+}
+
+@media (max-width: 540px) {
+    .ai-form-page {
+        padding-top: 0.8rem;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+    }
+
+    .form-card {
+        padding: 0.9rem;
+    }
+
+    .assistant-launcher {
+        right: 1rem;
+        bottom: 1rem;
+        font-size: 0.85rem;
+    }
+
+    .assistant-dialog-host {
+        top: 1rem;
+        right: 1rem;
+        bottom: 1rem;
+    }
+}
+
+@media (max-width: 1200px) {
+    .assistant-workspace {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <UserSecretsId>FormRendererAISample-7ef7a760-9a69-4dbc-b81f-e87280aa4509</UserSecretsId>
+    <RootNamespace>FormRendererAISample</RootNamespace>
+    <AssemblyName>FormRendererAISample</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Syncfusion.Blazor.FormRenderer" Version="*" />
+    <PackageReference Include="Syncfusion.Blazor.InteractiveChat" Version="*" />
+    <PackageReference Include="Syncfusion.Blazor.Popups" Version="*" />
+    <PackageReference Include="Syncfusion.Blazor.Navigations" Version="*" />
+    <PackageReference Include="Syncfusion.Blazor.Themes" Version="*" />
+  </ItemGroup>
+</Project>

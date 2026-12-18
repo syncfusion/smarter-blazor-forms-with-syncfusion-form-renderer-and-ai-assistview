@@ -1,0 +1,115 @@
+@page "/"
+@using System.Net.Http.Json
+@using System.Text.Json
+@using Microsoft.Extensions.Logging
+@using Syncfusion.Blazor.FormRenderer
+@using Syncfusion.Blazor.InteractiveChat
+@using Syncfusion.Blazor.Popups
+@inject IHttpClientFactory HttpClientFactory
+@inject IConfiguration Configuration
+@inject ILogger<AIFormAssistant> Logger
+
+<PageTitle>Job Application</PageTitle>
+
+<div class="ai-form-page">
+    @if (!HasAzureApiKey)
+    {
+        <div class="configuration-note" role="status">
+            <strong>Azure OpenAI is not configured.</strong>
+            Set <code>AzureOpenAI:ApiKey</code>, <code>AzureOpenAI:DeploymentName</code>, and <code>AzureOpenAI:Endpoint</code> with .NET User Secrets or environment variables, then restart the app.
+            The credential is read server-side and is never sent to the browser.
+        </div>
+    }
+
+    <section class="form-card" aria-labelledby="candidate-details-title">
+        <div class="card-heading">
+            <div>
+                <p class="eyebrow">CANDIDATE DETAILS</p>
+                <h2 id="candidate-details-title">Your application</h2>
+            </div>
+        </div>
+
+        <div class="form-host">
+            <SfFormRenderer @ref="formRenderer"
+                            Schema="@candidateApplicationFormSchema"
+                            @bind-Model="formModel">
+                <FormRendererEvents OnSubmit="@HandleSubmit" />
+            </SfFormRenderer>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(submissionStatus))
+        {
+            <p class="submission-status" role="status">@submissionStatus</p>
+        }
+        @if (!string.IsNullOrWhiteSpace(submissionJson))
+        {
+            <details class="submission-details">
+                <summary>View application details</summary>
+                <pre>@submissionJson</pre>
+            </details>
+        }
+    </section>
+
+    @if (!assistantDialogVisible)
+    {
+        <button type="button"
+                class="assistant-launcher"
+                aria-label="Open Form Assistant"
+                aria-haspopup="dialog"
+                aria-expanded="@assistantDialogVisible"
+                aria-controls="form-assistant-dialog"
+                @onclick="OpenAssistant">
+            <span class="assistant-launcher-icon" aria-hidden="true">AI</span>
+            <span>Form Assistant</span>
+        </button>
+    }
+
+    <div id="assistant-dialog-host" class="assistant-dialog-host"></div>
+
+    <SfDialog ID="form-assistant-dialog"
+              @bind-Visible="assistantDialogVisible"
+              Width="420px"
+              Height="100dvh"
+              IsModal="false"
+              ShowCloseIcon="true"
+              CloseOnEscape="true"
+              AllowPrerender="true"
+              Target="#assistant-dialog-host"
+              CssClass="form-assistant-dialog">
+        <DialogPositionData X="right" Y="top"></DialogPositionData>
+        <DialogTemplates>
+            <Header>
+                <div class="assistant-dialog-heading">
+                    <span class="assistant-dialog-icon" aria-hidden="true">AI</span>
+                    <div class="assistant-dialog-title">
+                        <p class="eyebrow">HERE TO HELP</p>
+                        <h2 id="assistant-title">Form Assistant</h2>
+                    </div>
+                </div>
+            </Header>
+            <Content>
+                <div class="assistant-dialog-content">
+                    <p class="assistant-description">
+                        Chat with me to fill out this form. Share details naturally, ask questions about fields, or get help deciding what to enter. I'll add the details you provide.
+                    </p>
+                    <div class="assistant-chat-host">
+                        <SfAIAssistView @ref="assistantView" PromptRequested="@PromptRequest">
+                            <ChildContent>
+                                <AssistViews>
+                                    <AssistView Header="Job Form Assistant">
+                                        <ResponseToolbar Width="100%" ItemClicked="@HandleResponseToolbarItemClick">
+                                            <ResponseToolbarItem Text=""
+                                                                 IconCss="e-icons e-check"
+                                                                 CssClass="validate-application-action"
+                                                                 Tooltip="Validate the form and explain any errors" />
+                                        </ResponseToolbar>
+                                    </AssistView>
+                                </AssistViews>
+                            </ChildContent>
+                        </SfAIAssistView>
+                    </div>
+                </div>
+            </Content>
+        </DialogTemplates>
+    </SfDialog>
+</div>

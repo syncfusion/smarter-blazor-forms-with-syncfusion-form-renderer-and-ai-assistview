@@ -1,0 +1,16 @@
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+    background: #f6f8fc;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
